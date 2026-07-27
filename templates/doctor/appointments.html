@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Appointments</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef3f7;
+            color: #172033;
+            padding: 32px;
+        }
+
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .back-link {
+            color: #2563eb;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .appointments {
+            display: grid;
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dde7f0;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+            padding: 22px;
+            box-shadow: 0 14px 28px rgba(18, 38, 63, 0.1);
+        }
+
+        .patient-name {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .meta {
+            background: #f6f9fc;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .meta span {
+            display: block;
+            color: #617083;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .meta strong {
+            font-size: 16px;
+        }
+
+        .problem {
+            margin-top: 14px;
+            background: #fff8e6;
+            border: 1px solid #ffe0a3;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .empty {
+            background: white;
+            padding: 28px;
+            border-radius: 8px;
+            text-align: center;
+            color: #617083;
+        }
+
+        @media (max-width: 800px) {
+            .page-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-head">
+        <div>
+            <h1>My Appointments</h1>
+            <p style="margin: 8px 0 0; color: #617083;">Your confirmed and assigned patient appointments.</p>
+        </div>
+        <a class="back-link" href="{{ url_for('doctor_dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    <div class="appointments">
+        {% for a in appointments %}
+            <div class="card">
+                <div class="patient-name">{{ a.patient_name }}</div>
+                <div class="meta-grid">
+                    <div class="meta"><span>Doctor</span><strong>{{ a.doctor.name }}</strong></div>
+                    <div class="meta"><span>Patient Age</span><strong>{{ a.patient_age }}</strong></div>
+                    <div class="meta"><span>Date</span><strong>{{ a.date }}</strong></div>
+                    <div class="meta"><span>Time</span><strong>{{ a.time }}</strong></div>
+                </div>
+                <div class="problem">
+                    <span style="display:block; color:#7a5a10; font-weight:700; margin-bottom:4px;">Health Problem</span>
+                    <strong>{{ a.problem or 'Not specified' }}</strong>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty">No appointments booked yet.</div>
+        {% endfor %}
+    </div>
+</body>
+</html>

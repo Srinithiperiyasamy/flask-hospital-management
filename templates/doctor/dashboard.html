@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Doctor</h2>
+    <a href="{{ url_for('doctor_appointments') }}">📅 My Appointments</a>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+</div>
+
+<div class="content">
+    <h1>Doctor Dashboard</h1>
+
+    <div class="card-grid">
+        <a href="{{ url_for('doctor_appointments') }}">
+            <div class="card">📅 View My Appointments</div>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

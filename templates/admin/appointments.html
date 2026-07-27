@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Appointments</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef3f7;
+            color: #172033;
+            padding: 32px;
+        }
+
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: 0;
+        }
+
+        .back-link {
+            color: #2563eb;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .appointments {
+            display: grid;
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: 0 14px 28px rgba(18, 38, 63, 0.1);
+            border: 1px solid #dde7f0;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+
+        .patient-name {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .meta {
+            background: #f6f9fc;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .meta span {
+            display: block;
+            color: #617083;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .meta strong {
+            font-size: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 13px;
+            color: #17406d;
+            background: #d9ecff;
+        }
+
+        .badge.confirmed {
+            color: #11613b;
+            background: #d8f5e4;
+        }
+
+        .badge.rejected {
+            color: #8c1d18;
+            background: #ffe0dd;
+        }
+
+        .actions {
+            border-top: 1px solid #e5edf4;
+            padding-top: 16px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-confirm {
+            background: #18a058;
+        }
+
+        .btn-suggest {
+            background: #f59e0b;
+            margin-top: 8px;
+        }
+
+        .suggest-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .option {
+            background: #fbfcfe;
+            border: 1px solid #dce7f1;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .option-title {
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            color: #526274;
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #c8d6e2;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .suggested-list {
+            margin: 12px 0 0;
+            padding-left: 22px;
+            color: #455668;
+            line-height: 1.8;
+        }
+
+        .empty {
+            background: white;
+            padding: 28px;
+            border-radius: 8px;
+            text-align: center;
+            color: #617083;
+        }
+
+        @media (max-width: 900px) {
+            .meta-grid,
+            .suggest-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-head,
+            .card-top {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-head">
+        <div>
+            <h1>Appointment Requests</h1>
+            <p style="margin: 8px 0 0; color: #617083;">Review patient requests, confirm directly, or offer three available times.</p>
+        </div>
+        <a class="back-link" href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    <div class="appointments">
+        {% for a in appointments %}
+            <div class="card">
+                <div class="card-top">
+                    <div>
+                        <div class="patient-name">{{ a.patient_name }}</div>
+                        <div style="color: #617083;">Doctor: {{ a.doctor.name }}</div>
+                    </div>
+                    <span class="badge {% if a.status == 'Confirmed' %}confirmed{% elif a.status == 'Rejected' %}rejected{% endif %}">
+                        {{ a.status }}
+                    </span>
+                </div>
+
+                <div class="meta-grid">
+                    <div class="meta"><span>Patient Age</span><strong>{{ a.patient_age }}</strong></div>
+                    <div class="meta"><span>Requested Date</span><strong>{{ a.date }}</strong></div>
+                    <div class="meta"><span>Requested Time</span><strong>{{ a.time }}</strong></div>
+                    <div class="meta"><span>Email</span><strong>{{ a.patient_email or 'Not given' }}</strong></div>
+                </div>
+
+                {% if a.problem %}
+                    <div class="meta"><span>Health Problem</span><strong>{{ a.problem }}</strong></div>
+                {% endif %}
+
+                {% if a.status == 'Pending Admin Review' %}
+                    <div class="actions">
+                        <form method="POST" action="{{ url_for('admin_confirm_appointment', id=a.id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-confirm">Confirm Requested Time</button>
+                        </form>
+
+                        <form method="POST" action="{{ url_for('admin_suggest_appointment', id=a.id) }}">
+                            <div class="suggest-grid">
+                                <div class="option">
+                                    <div class="option-title">Option 1</div>
+                                    <label>Date</label>
+                                    <input type="date" name="suggested_date" required>
+                                    <label>Time</label>
+                                    <input type="time" name="suggested_time" required>
+                                </div>
+                                <div class="option">
+                                    <div class="option-title">Option 2</div>
+                                    <label>Date</label>
+                                    <input type="date" name="suggested_date_2" required>
+                                    <label>Time</label>
+                                    <input type="time" name="suggested_time_2" required>
+                                </div>
+                                <div class="option">
+                                    <div class="option-title">Option 3</div>
+                                    <label>Date</label>
+                                    <input type="date" name="suggested_date_3" required>
+                                    <label>Time</label>
+                                    <input type="time" name="suggested_time_3" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-suggest">Send 3 Time Options</button>
+                        </form>
+                    </div>
+                {% elif a.status == 'Admin Suggested' %}
+                    <div class="actions">
+                        <strong>Waiting for patient to choose:</strong>
+                        <ol class="suggested-list">
+                            <li>{{ a.suggested_date }} at {{ a.suggested_time }}</li>
+                            <li>{{ a.suggested_date_2 }} at {{ a.suggested_time_2 }}</li>
+                            <li>{{ a.suggested_date_3 }} at {{ a.suggested_time_3 }}</li>
+                        </ol>
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="empty">No appointments booked yet.</div>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR Hospital</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #172033;
+            background: #eef3f7;
+        }
+
+        .hero {
+            min-height: 72vh;
+            background:
+                linear-gradient(90deg, rgba(5, 27, 46, 0.78), rgba(5, 27, 46, 0.34)),
+                url("{{ url_for('static', filename='img/sr_hospital.png') }}") center/cover no-repeat;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 38px 7vw;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            text-align: left;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0;
+            margin-bottom: 18px;
+            color: #b7e3ff;
+        }
+
+        h1 {
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.02;
+            margin: 0 0 18px;
+            letter-spacing: 0;
+        }
+
+        .lead {
+            font-size: 20px;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 650px;
+            color: #edf7ff;
+        }
+
+        .actions {
+            margin-top: 34px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            padding: 14px 24px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 700;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: #18a058;
+        }
+
+        .btn-secondary {
+            background: #2563eb;
+        }
+
+        .info-band {
+            max-width: 1120px;
+            margin: -54px auto 38px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            position: relative;
+        }
+
+        .info-item {
+            background: white;
+            border-radius: 8px;
+            padding: 22px;
+            box-shadow: 0 16px 34px rgba(18, 38, 63, 0.14);
+            border-top: 4px solid #18a058;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .info-item span {
+            color: #5e6b7a;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 760px) {
+            .hero {
+                min-height: 78vh;
+                padding: 32px 22px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .info-band {
+                grid-template-columns: 1fr;
+                margin-top: -28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="brand">SR Hospital</div>
+            <h1>Welcome to SR Hospital</h1>
+            <p class="lead">
+                Compassionate care, experienced doctors, and simple appointment booking for every patient.
+            </p>
+            <div class="actions">
+                <a href="{{ url_for('start_patient_login') }}" class="btn btn-primary">Book an Appointment</a>
+                <a href="{{ url_for('start_staff_login') }}" class="btn btn-secondary">Staff Login</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-band">
+        <div class="info-item">
+            <strong>Patient Care</strong>
+            <span>Login, book appointments, and track your appointment status in one place.</span>
+        </div>
+        <div class="info-item">
+            <strong>Doctor Portal</strong>
+            <span>Doctors can view their appointment list and patient health problems clearly.</span>
+        </div>
+        <div class="info-item">
+            <strong>Admin Control</strong>
+            <span>Admins can review appointments, suggest times, and manage billing.</span>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin</h2>
+    <a href="{{ url_for('admin_doctors') }}">👨‍⚕️ Doctors</a>
+    <a href="{{ url_for('admin_patients') }}">🤒 Patients</a>
+    <a href="{{ url_for('admin_appointments') }}">📅 Appointments</a>
+    <a href="{{ url_for('admin_billing') }}">💳 Billing</a>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+</div>
+
+<div class="content">
+    <h1>Admin Dashboard</h1>
+
+    <div class="card-grid">
+        <a href="{{ url_for('admin_doctors') }}">
+            <div class="card">👨‍⚕️ Manage Doctors</div>
+        </a>
+        <a href="{{ url_for('admin_patients') }}">
+            <div class="card">🤒 Manage Patients</div>
+        </a>
+        <a href="{{ url_for('admin_appointments') }}">
+            <div class="card">📅 View Appointments</div>
+        </a>
+        <a href="{{ url_for('admin_billing') }}">
+            <div class="card">💳 View Billing</div>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

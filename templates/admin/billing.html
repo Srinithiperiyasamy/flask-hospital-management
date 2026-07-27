@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Management</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef3f7;
+            color: #172033;
+        }
+
+        .sidebar {
+            width: 240px;
+            min-height: 100vh;
+            background: #16324f;
+            color: white;
+            position: fixed;
+            padding: 28px 18px;
+        }
+
+        .sidebar h2 {
+            margin: 0 0 28px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+        }
+
+        .content {
+            margin-left: 240px;
+            padding: 34px;
+        }
+
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 14px 28px rgba(18, 38, 63, 0.1);
+            border: 1px solid #dde7f0;
+        }
+
+        .summary-card span {
+            color: #617083;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 28px;
+            margin-top: 8px;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 14px 28px rgba(18, 38, 63, 0.1);
+            overflow: hidden;
+            border: 1px solid #dde7f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background: #f6f9fc;
+            color: #526274;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            padding: 16px;
+        }
+
+        td {
+            padding: 16px;
+            border-top: 1px solid #e5edf4;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 7px 11px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .paid {
+            background: #d8f5e4;
+            color: #11613b;
+        }
+
+        .pending {
+            background: #fff0c2;
+            color: #8a5d00;
+        }
+
+        .btn {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .content {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .table-card {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin</h2>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_appointments') }}">Appointments</a>
+        <a href="{{ url_for('admin_billing') }}" class="active">Billing</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <div class="content">
+        <div class="page-head">
+            <div>
+                <h1>Billing Management</h1>
+                <p style="margin: 8px 0 0; color: #617083;">Track patient billing status and invoice actions.</p>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card">
+                <span>Total Bills</span>
+                <strong>3</strong>
+            </div>
+            <div class="summary-card">
+                <span>Paid</span>
+                <strong>2</strong>
+            </div>
+            <div class="summary-card">
+                <span>Pending</span>
+                <strong>1</strong>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>Ravi Kumar</td>
+                    <td>Dr. Arun</td>
+                    <td>Rs. 1200</td>
+                    <td><span class="badge paid">Paid</span></td>
+                    <td><button class="btn">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>Sita Devi</td>
+                    <td>Dr. Meena</td>
+                    <td>Rs. 800</td>
+                    <td><span class="badge pending">Pending</span></td>
+                    <td><button class="btn">Pay</button></td>
+                </tr>
+
+                <tr>
+                    <td>Karthik</td>
+                    <td>Dr. Rahul</td>
+                    <td>Rs. 1500</td>
+                    <td><span class="badge paid">Paid</span></td>
+                    <td><button class="btn">Invoice</button></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

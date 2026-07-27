@@ -1,0 +1,9 @@
+Flask
+Flask-Login
+Flask-Mail
+Flask-Migrate
+Flask-SQLAlchemy
+Flask-WTF
+gunicorn
+SQLAlchemy
+WTForms
